@@ -34,7 +34,10 @@ Components: Customer (entity), CustomerController (controller), CustomerService 
 - REQ-CUSTOM-003: The service shall own the persisted entity/table `CUSTOMERS`. Source: src/main/java/com/acme/retail/customer/Customer.java:5
 - REQ-CUSTOM-004: The service shall read from `CUSTOMERS`. Source: src/main/java/com/acme/retail/customer/CustomerDao.java:5
 - REQ-CUSTOM-005: The service shall write to `CUSTOMERS`. Source: src/main/java/com/acme/retail/customer/CustomerDao.java:9
-- REQ-CUSTOM-006: The service shall invoke stored procedure `sp_credit_check`. Source: src/main/java/com/acme/retail/customer/CustomerDao.java:14
+- REQ-CUSTOM-006: The service shall invoke stored procedure `sp_credit_check` (defined at src/main/resources/db/procedures.sql:3). Source: src/main/java/com/acme/retail/customer/CustomerDao.java:14
+- REQ-CUSTOM-007: The service shall read from `customers` through `sp_credit_check`. Source: src/main/java/com/acme/retail/customer/CustomerDao.java:14
+- REQ-CUSTOM-008: The service shall read from `invoices` through `sp_credit_check`. Source: src/main/java/com/acme/retail/customer/CustomerDao.java:14
+- REQ-CUSTOM-009: The service shall write to `customers` through `sp_credit_check`. Source: src/main/java/com/acme/retail/customer/CustomerDao.java:14
 
 ### Open questions
 - Business rules, validations and error handling are not extracted by the scanner. Read the handlers and services above and add them.
@@ -49,13 +52,15 @@ Components: InventoryController (controller), InventoryService (service), StockI
 
 ### Data
 - REQ-INVENT-002: The service shall read from `STOCK_ITEMS`. Source: src/main/java/com/acme/retail/inventory/InventoryDao.java:5
-- REQ-INVENT-003: The service shall invoke stored procedure `sp_reserve_stock`. Source: src/main/java/com/acme/retail/inventory/InventoryDao.java:9
+- REQ-INVENT-003: The service shall invoke stored procedure `sp_reserve_stock` (defined at src/main/resources/db/procedures.sql:18). Source: src/main/java/com/acme/retail/inventory/InventoryDao.java:9
 - REQ-INVENT-004: The service shall read from `STOCK_ITEMS`. Source: src/main/java/com/acme/retail/inventory/InventoryDao.java:13
 - REQ-INVENT-005: The service shall read from `ORDER_LINES`. Source: src/main/java/com/acme/retail/inventory/InventoryDao.java:13
 - REQ-INVENT-006: The service shall own the persisted entity/table `STOCK_ITEMS`. Source: src/main/java/com/acme/retail/inventory/StockItem.java:5
+- REQ-INVENT-007: The service shall read from `order_lines` through `sp_reserve_stock`. Source: src/main/java/com/acme/retail/inventory/InventoryDao.java:9
+- REQ-INVENT-008: The service shall write to `stock_items` through `sp_reserve_stock`. Source: src/main/java/com/acme/retail/inventory/InventoryDao.java:9
 
 ### Integration (messaging)
-- REQ-INVENT-007: The service shall consume from jms destination `order.cancelled`. Source: src/main/java/com/acme/retail/inventory/InventoryService.java:17
+- REQ-INVENT-009: The service shall consume from jms destination `order.cancelled`. Source: src/main/java/com/acme/retail/inventory/InventoryService.java:17
 
 ### Open questions
 - Business rules, validations and error handling are not extracted by the scanner. Read the handlers and services above and add them.

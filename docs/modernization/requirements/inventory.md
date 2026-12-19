@@ -9,13 +9,15 @@ Components: InventoryController (controller), InventoryService (service), StockI
 
 ### Data
 - REQ-INVENT-002: The service shall read from `STOCK_ITEMS`. Source: src/main/java/com/acme/retail/inventory/InventoryDao.java:5
-- REQ-INVENT-003: The service shall invoke stored procedure `sp_reserve_stock`. Source: src/main/java/com/acme/retail/inventory/InventoryDao.java:9
+- REQ-INVENT-003: The service shall invoke stored procedure `sp_reserve_stock` (defined at src/main/resources/db/procedures.sql:18). Source: src/main/java/com/acme/retail/inventory/InventoryDao.java:9
 - REQ-INVENT-004: The service shall read from `STOCK_ITEMS`. Source: src/main/java/com/acme/retail/inventory/InventoryDao.java:13
 - REQ-INVENT-005: The service shall read from `ORDER_LINES`. Source: src/main/java/com/acme/retail/inventory/InventoryDao.java:13
 - REQ-INVENT-006: The service shall own the persisted entity/table `STOCK_ITEMS`. Source: src/main/java/com/acme/retail/inventory/StockItem.java:5
+- REQ-INVENT-007: The service shall read from `order_lines` through `sp_reserve_stock`. Source: src/main/java/com/acme/retail/inventory/InventoryDao.java:9
+- REQ-INVENT-008: The service shall write to `stock_items` through `sp_reserve_stock`. Source: src/main/java/com/acme/retail/inventory/InventoryDao.java:9
 
 ### Integration (messaging)
-- REQ-INVENT-007: The service shall consume from jms destination `order.cancelled`. Source: src/main/java/com/acme/retail/inventory/InventoryService.java:17
+- REQ-INVENT-009: The service shall consume from jms destination `order.cancelled`. Source: src/main/java/com/acme/retail/inventory/InventoryService.java:17
 
 ### Open questions
 - Business rules, validations and error handling are not extracted by the scanner. Read the handlers and services above and add them.
