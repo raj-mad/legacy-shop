@@ -6,6 +6,7 @@ Drafts generated from static analysis by [legacy-codebase-navigator](https://git
 |---|---|---|
 | `ARCHITECTURE.md` | Current structure and a suggested target architecture as Mermaid diagrams, with data ownership, communication and migration order suggestions | Keep in the repository. GitHub and GitLab render the diagrams |
 | `BOUNDARIES.md` | The module grouping behind the architecture, with shared tables and messaging seams | Keep in the repository |
+| `SCHEMA.md` | Tables, keys, and what each stored procedure, view and trigger reads and writes, found in the SQL files | Keep in the repository. Use it to plan data ownership |
 | `REQUIREMENTS.md` | Draft requirements with source citations, all modules | Confluence, a Word document, or your requirements tool |
 | `requirements/<module>.md` | The same requirements, one file per module | One Confluence page per module |
 | `STORIES.md` | Draft stories with acceptance criteria skeletons, all modules | Reference |
