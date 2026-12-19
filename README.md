@@ -5,7 +5,7 @@ A small legacy retail monolith, written as a realistic test subject for [legacy-
 It is not a real product. It has the problems that make real monoliths hard to split:
 
 - one shared database, with billing updating the customers table directly
-- stored procedures called from Java (`sp_credit_check`, `sp_reserve_stock`)
+- stored procedures called from Java (`sp_credit_check`, `sp_reserve_stock`), with their SQL in `src/main/resources/db`
 - JMS messaging between areas
 - services calling each other directly (orders call customers and inventory)
 - a shared base entity used everywhere
@@ -35,6 +35,9 @@ src/main/java/com/acme/retail/
   billing/    invoices, updates customer balances
   shipping/   shipments
   report/     nightly report
+src/main/resources/db/
+  schema.sql        tables, keys and indexes
+  procedures.sql    sp_credit_check and sp_reserve_stock
 ```
 
 The code is illustrative and does not build as a Maven project.
